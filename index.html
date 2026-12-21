@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 项目工作台</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <!-- 侧边栏 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">P</div>
+      <div class="brand-text">
+        <div class="brand-name">项目工作台</div>
+        <div class="brand-sub">AI Project Workbench</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-group">
+        <div class="nav-group-title">工作台</div>
+        <a class="nav-item" data-view="dashboard">
+          <span class="nav-icon">◫</span><span>仪表盘</span>
+        </a>
+        <a class="nav-item" data-view="messages">
+          <span class="nav-icon">✉</span><span>消息中心</span>
+          <span class="nav-badge" id="msgBadge">0</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">项目管理</div>
+        <a class="nav-item" data-view="projects">
+          <span class="nav-icon">▤</span><span>项目列表</span>
+        </a>
+        <a class="nav-item" data-view="handover">
+          <span class="nav-icon">⇄</span><span>交接中心</span>
+        </a>
+        <a class="nav-item" data-view="deploy">
+          <span class="nav-icon">⬢</span><span>部署与发布</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">系统与设置</div>
+        <a class="nav-item" data-view="permissions">
+          <span class="nav-icon">⚙</span><span>权限管理</span>
+        </a>
+        <a class="nav-item" data-view="logs">
+          <span class="nav-icon">≡</span><span>操作日志</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="current-role-label">当前视角</div>
+        <div class="role-switch">
+          <select id="roleSelect" title="切换视角以体验不同角色的权限"></select>
+        </div>
+      <div class="role-hint">切换角色可体验节点权限约束</div>
+    </div>
+  </aside>
+
+  <!-- 主区域 -->
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuToggle" title="收起/展开菜单">☰</button>
+      <div class="topbar-title" id="topbarTitle">仪表盘</div>
+      <div class="global-search">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="globalSearchInput" placeholder="全局搜索：项目 / 文档 / 交接人 / 接收人…" autocomplete="off">
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn notify-btn" id="notifyBtn" title="通知">🔔<span class="notify-dot" id="notifyDot"></span></button>
+        <div class="user-chip">
+          <div class="avatar" id="userAvatar">产</div>
+          <div class="user-meta">
+            <div class="user-name" id="userName">林小满</div>
+            <div class="user-role" id="userRole">产品负责人</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<!-- 模态框 -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">标题</h3>
+      <button class="modal-close" id="modalClose">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- 提示 -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

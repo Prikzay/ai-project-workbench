@@ -1,0 +1,6 @@
+# 本地工具工作目录，不上传
+.workbuddy/
+
+# 系统文件
+Thumbs.db
+Desktop.ini
